@@ -12,24 +12,8 @@ export const Hero: React.FC = () => {
 
   const easeCurve: [number, number, number, number] = [0.25, 0.1, 0.25, 1];
 
-  // Normalized (0..1) Organic Blob Path for clipPathUnits="objectBoundingBox"
-  const blobPathNormalized =
-    'M 0.22,0.06 C 0.46,0.01 0.76,0.03 0.88,0.18 C 0.99,0.32 0.98,0.64 0.92,0.82 C 0.85,0.96 0.65,0.99 0.44,0.98 C 0.24,0.97 0.08,0.90 0.04,0.72 C -0.01,0.52 0.02,0.30 0.07,0.18 C 0.11,0.09 0.15,0.07 0.22,0.06 Z';
-
-  // Corresponding 0..100 viewBox path for the SVG Outline Overlay
-  const blobPathViewBox =
-    'M 22,6 C 46,1 76,3 88,18 C 99,32 98,64 92,82 C 85,96 65,99 44,98 C 24,97 8,90 4,72 C -1,52 2,30 7,18 C 11,9 15,7 22,6 Z';
-
   return (
     <section className="relative min-h-screen w-full flex flex-col justify-between pt-24 sm:pt-28 pb-10 px-6 sm:px-8 md:px-12 max-w-7xl mx-auto overflow-hidden">
-      {/* SVG ClipPath Definition (Hidden / Defs Only) */}
-      <svg className="absolute w-0 h-0 pointer-events-none" aria-hidden="true">
-        <defs>
-          <clipPath id="hero-blob-clip" clipPathUnits="objectBoundingBox">
-            <path d={blobPathNormalized} />
-          </clipPath>
-        </defs>
-      </svg>
 
       {/* Background atmospheric ambient glows */}
       <div className="absolute top-16 right-0 w-[650px] h-[650px] bg-gradient-to-br from-[#BBCCD7]/10 via-[#646973]/5 to-transparent rounded-full blur-3xl pointer-events-none -z-10" />
@@ -112,46 +96,25 @@ export const Hero: React.FC = () => {
           </motion.div>
         </div>
 
-        {/* Right Column: Hand-Drawn SVG Blob Container (Enlarged 650-700px) */}
+        {/* Right Column: Frameless Editorial Studio Portrait */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.95, y: 20 }}
+          initial={{ opacity: 0, scale: 0.96, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.45, ease: easeCurve }}
           className="lg:col-span-6 xl:col-span-6 flex flex-col items-center lg:items-end justify-center relative w-full"
         >
           {/* Subtle Ambient Radial Backlight behind portrait */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[380px] sm:w-[480px] lg:w-[580px] xl:w-[680px] h-[380px] sm:h-[480px] lg:h-[580px] xl:h-[680px] bg-gradient-to-tr from-[#646973]/25 via-[#BBCCD7]/15 to-transparent rounded-full blur-3xl pointer-events-none -z-10" />
+          <div className="absolute top-[40%] left-1/2 lg:left-[56%] -translate-x-1/2 -translate-y-1/2 w-[320px] sm:w-[420px] lg:w-[500px] xl:w-[560px] h-[320px] sm:h-[420px] lg:h-[500px] xl:h-[560px] bg-gradient-to-tr from-[#646973]/25 via-[#BBCCD7]/18 to-transparent rounded-full blur-3xl pointer-events-none -z-10" />
 
-          {/* SVG Blob Image Container: 1:1 Square aspect-ratio with 650-700px max-width */}
-          <div className="relative w-full max-w-[320px] sm:max-w-[420px] md:max-w-[500px] lg:max-w-[580px] xl:max-w-[650px] 2xl:max-w-[700px] aspect-square flex items-center justify-center">
-            {/* Clipped Image: 100% width/height, object-fit: cover, object-position: top center */}
+          {/* Portrait Container: Frameless editorial blend into #0C0C0C */}
+          <div className="relative w-full max-w-[290px] sm:max-w-[360px] md:max-w-[420px] lg:max-w-[460px] xl:max-w-[520px] aspect-[9/11] flex items-end justify-center">
             <img
               src="/santhosh.png"
               alt="Santhosh M"
-              className="w-full h-full object-cover object-top select-none pointer-events-none"
-              style={{
-                clipPath: 'url(#hero-blob-clip)',
-                WebkitClipPath: 'url(#hero-blob-clip)',
-              }}
+              className="w-full h-full object-contain object-bottom select-none pointer-events-none drop-shadow-[0_20px_40px_rgba(0,0,0,0.65)]"
             />
-
-            {/* Layered White Outline SVG Overlay: Exactly traces the 1:1 clipped boundary */}
-            <svg
-              viewBox="0 0 100 100"
-              preserveAspectRatio="none"
-              className="absolute inset-0 w-full h-full pointer-events-none z-10 drop-shadow-[0_0_16px_rgba(255,255,255,0.3)]"
-              aria-hidden="true"
-            >
-              <path
-                d={blobPathViewBox}
-                fill="none"
-                stroke="#FFFFFF"
-                strokeWidth="1.6"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                vectorEffect="non-scaling-stroke"
-              />
-            </svg>
+            {/* Smooth bottom fade into canvas background */}
+            <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0C0C0C] via-[#0C0C0C]/50 to-transparent pointer-events-none" />
           </div>
         </motion.div>
       </div>
