@@ -1,4 +1,4 @@
-import { createSearchMiddleware } from '../server/handler.ts';
+import { createSearchMiddleware } from './handler.ts';
 
 // Keep the same request limits and response handling as local development.
 export const config = { api: { bodyParser: false } };

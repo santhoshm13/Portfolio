@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && npm run build:api",
+    "build:api": "rolldown server/vercel-entry.ts --platform node --format esm --file api/search.js",
     "lint": "oxlint",
     "preview": "vite preview",
     "start:api": "node server/index.ts",
