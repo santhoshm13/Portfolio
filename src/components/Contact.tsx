@@ -3,25 +3,35 @@ import { FadeIn } from './FadeIn';
 import { GithubIcon, LinkedinIcon, LeetcodeIcon } from './Icons';
 import {
   Mail,
-  Phone,
+  MessageCircle,
   MapPin,
   Check,
   Copy,
+  ArrowUpRight,
 } from 'lucide-react';
+
+const CONTACT_EMAIL = 'santhoshmohan1323@gmail.com';
+const CONTACT_PHONE_DISPLAY = '+91 8438130823';
+const MAIL_LINK = `mailto:${CONTACT_EMAIL}`;
+const WHATSAPP_LINK = 'https://wa.me/918438130823';
 
 export const Contact: React.FC = () => {
   const [emailCopied, setEmailCopied] = useState(false);
   const [phoneCopied, setPhoneCopied] = useState(false);
 
-  const handleCopyEmail = () => {
-    navigator.clipboard.writeText('santhoshmohan1323@gmail.com').then(() => {
+  const handleCopyEmail = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    navigator.clipboard.writeText(CONTACT_EMAIL).then(() => {
       setEmailCopied(true);
       setTimeout(() => setEmailCopied(false), 2500);
     });
   };
 
-  const handleCopyPhone = () => {
-    navigator.clipboard.writeText('+91 8438130823').then(() => {
+  const handleCopyPhone = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    navigator.clipboard.writeText(CONTACT_PHONE_DISPLAY).then(() => {
       setPhoneCopied(true);
       setTimeout(() => setPhoneCopied(false), 2500);
     });
@@ -48,7 +58,7 @@ export const Contact: React.FC = () => {
         {/* Left Column: Dramatic Heading & Pitch */}
         <div className="lg:col-span-7">
           <FadeIn delay={0.1}>
-            <h2 className="text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-black uppercase font-kanit tracking-tighter leading-[0.88] text-[#D7E2EA] mb-8">
+            <h2 className="text-[13vw] sm:text-7xl md:text-8xl lg:text-[8vw] xl:text-[6.5rem] font-black uppercase font-kanit tracking-tighter leading-[0.88] text-[#D7E2EA] mb-8">
               <span className="block">LET'S</span>
               <span className="metallic-text block">BUILD</span>
               <span className="block">SOMETHING.</span>
@@ -63,17 +73,26 @@ export const Contact: React.FC = () => {
 
           <FadeIn delay={0.3}>
             <div className="flex flex-wrap items-center gap-4">
-              <button
-                onClick={handleCopyEmail}
-                className="group inline-flex items-center gap-3 px-8 py-4 bg-[#D7E2EA] text-[#0C0C0C] font-semibold text-xs sm:text-sm tracking-widest uppercase rounded-full hover:bg-white transition-all duration-300 shadow-xl shadow-white/5 active:scale-95 cursor-pointer"
+              <a
+                href={MAIL_LINK}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-2.5 px-7 py-4 bg-[#D7E2EA] text-[#0C0C0C] font-semibold text-xs sm:text-sm tracking-widest uppercase rounded-full hover:bg-white transition-all duration-300 shadow-xl shadow-white/5 active:scale-95 cursor-pointer"
               >
-                <span>{emailCopied ? 'EMAIL COPIED TO CLIPBOARD' : 'COPY EMAIL ADDRESS'}</span>
-                {emailCopied ? (
-                  <Check size={16} className="text-emerald-700" />
-                ) : (
-                  <Copy size={16} className="group-hover:scale-110 transition-transform duration-300" />
-                )}
-              </button>
+                <Mail size={16} />
+                <span>EMAIL ME</span>
+                <ArrowUpRight size={15} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300" />
+              </a>
+
+              <a
+                href={WHATSAPP_LINK}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-2.5 px-6 py-4 rounded-full bg-white/[0.04] text-[#D7E2EA] border border-[#D7E2EA]/20 font-semibold text-xs sm:text-sm tracking-widest uppercase hover:border-emerald-400/60 hover:text-emerald-400 hover:bg-white/[0.08] transition-all duration-300 active:scale-95 cursor-pointer"
+              >
+                <MessageCircle size={16} />
+                <span>WHATSAPP</span>
+              </a>
 
               <a
                 href="https://linkedin.com/in/santhosh-m-332962381"
@@ -98,68 +117,94 @@ export const Contact: React.FC = () => {
           </FadeIn>
         </div>
 
-        {/* Right Column: Direct Contact Cards (No external app launch) */}
+        {/* Right Column: Direct Contact Cards */}
         <div className="lg:col-span-5 flex flex-col gap-6">
-          {/* Email Display Card */}
+          {/* Email Card — opens user's mail client in a new tab */}
           <FadeIn delay={0.2} x={20} y={0}>
-            <div
-              onClick={handleCopyEmail}
+            <a
+              href={MAIL_LINK}
+              target="_blank"
+              rel="noopener noreferrer"
               className="group p-6 sm:p-8 rounded-3xl bg-[#121212] border border-[#D7E2EA]/15 hover:border-[#D7E2EA]/50 transition-all duration-300 block relative overflow-hidden shadow-xl cursor-pointer"
             >
-              <div className="flex items-center justify-between mb-3 text-xs font-mono text-[#BBCCD7] uppercase tracking-widest">
+              <div className="flex items-center justify-between gap-3 mb-3 text-xs font-mono text-[#BBCCD7] uppercase tracking-widest">
                 <div className="flex items-center gap-2">
                   <Mail size={14} />
                   <span>DIRECT EMAIL</span>
                 </div>
-                <div className="flex items-center gap-1.5 text-xs text-[#D7E2EA]/60 group-hover:text-white">
-                  {emailCopied ? (
-                    <>
-                      <Check size={14} className="text-emerald-400" />
-                      <span className="text-emerald-400">COPIED</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy size={13} />
-                      <span>CLICK TO COPY</span>
-                    </>
-                  )}
+                <div className="flex items-center gap-3">
+                  <span className="inline-flex items-center gap-1 text-[11px] text-[#D7E2EA]/50 group-hover:text-white transition-colors">
+                    <span>OPEN</span>
+                    <ArrowUpRight size={12} />
+                  </span>
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    aria-label="Copy email address"
+                    className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white/[0.04] hover:bg-white/[0.1] text-[#D7E2EA]/70 hover:text-white border border-[#D7E2EA]/10 transition-colors cursor-pointer"
+                  >
+                    {emailCopied ? (
+                      <>
+                        <Check size={12} className="text-emerald-400" />
+                        <span className="text-[10px] text-emerald-400">COPIED</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy size={12} />
+                        <span className="text-[10px]">COPY</span>
+                      </>
+                    )}
+                  </button>
                 </div>
               </div>
               <p className="text-lg sm:text-xl md:text-2xl font-bold font-kanit tracking-tight text-[#D7E2EA] group-hover:text-white break-all transition-colors">
-                santhoshmohan1323@gmail.com
+                {CONTACT_EMAIL}
               </p>
-            </div>
+            </a>
           </FadeIn>
 
-          {/* Phone Display Card */}
+          {/* Phone / WhatsApp Card — opens WhatsApp app on phone / WhatsApp Web on desktop */}
           <FadeIn delay={0.3} x={20} y={0}>
-            <div
-              onClick={handleCopyPhone}
-              className="group p-6 sm:p-8 rounded-3xl bg-[#121212] border border-[#D7E2EA]/15 hover:border-[#D7E2EA]/50 transition-all duration-300 block relative overflow-hidden shadow-xl cursor-pointer"
+            <a
+              href={WHATSAPP_LINK}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group p-6 sm:p-8 rounded-3xl bg-[#121212] border border-[#D7E2EA]/15 hover:border-emerald-400/50 transition-all duration-300 block relative overflow-hidden shadow-xl cursor-pointer"
             >
-              <div className="flex items-center justify-between mb-3 text-xs font-mono text-[#BBCCD7] uppercase tracking-widest">
+              <div className="flex items-center justify-between gap-3 mb-3 text-xs font-mono text-[#BBCCD7] uppercase tracking-widest">
                 <div className="flex items-center gap-2">
-                  <Phone size={14} />
+                  <MessageCircle size={14} className="group-hover:text-emerald-400 transition-colors" />
                   <span>PHONE / WHATSAPP</span>
                 </div>
-                <div className="flex items-center gap-1.5 text-xs text-[#D7E2EA]/60 group-hover:text-white">
-                  {phoneCopied ? (
-                    <>
-                      <Check size={14} className="text-emerald-400" />
-                      <span className="text-emerald-400">COPIED</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy size={13} />
-                      <span>CLICK TO COPY</span>
-                    </>
-                  )}
+                <div className="flex items-center gap-3">
+                  <span className="inline-flex items-center gap-1 text-[11px] text-[#D7E2EA]/50 group-hover:text-emerald-400 transition-colors">
+                    <span>CHAT</span>
+                    <ArrowUpRight size={12} />
+                  </span>
+                  <button
+                    type="button"
+                    onClick={handleCopyPhone}
+                    aria-label="Copy phone number"
+                    className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white/[0.04] hover:bg-white/[0.1] text-[#D7E2EA]/70 hover:text-white border border-[#D7E2EA]/10 transition-colors cursor-pointer"
+                  >
+                    {phoneCopied ? (
+                      <>
+                        <Check size={12} className="text-emerald-400" />
+                        <span className="text-[10px] text-emerald-400">COPIED</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy size={12} />
+                        <span className="text-[10px]">COPY</span>
+                      </>
+                    )}
+                  </button>
                 </div>
               </div>
               <p className="text-lg sm:text-xl md:text-2xl font-bold font-kanit tracking-tight text-[#D7E2EA] group-hover:text-white transition-colors">
-                +91 8438130823
+                {CONTACT_PHONE_DISPLAY}
               </p>
-            </div>
+            </a>
           </FadeIn>
 
           {/* Location & Social Grid */}

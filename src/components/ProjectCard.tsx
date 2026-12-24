@@ -27,16 +27,11 @@ import {
 
 interface ProjectCardProps {
   project: Project;
-  index: number;
-  total: number;
 }
 
-export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
+export const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
   return (
-    <div
-      className="relative lg:sticky lg:top-24 w-full mb-12 sm:mb-16 md:mb-20"
-      style={{ zIndex: index + 10 }}
-    >
+    <div className="relative w-full">
       <motion.div
         whileHover={{ y: -4 }}
         transition={{ duration: 0.3 }}
@@ -139,14 +134,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
                   <span>LIVE PROJECT</span>
                   <ExternalLink size={14} />
                 </a>
-              ) : (
-                <button
-                  disabled
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white/5 text-[#D7E2EA]/40 border border-[#D7E2EA]/10 font-bold text-xs tracking-widest uppercase cursor-not-allowed"
-                >
-                  <span>LIVE PROJECT — COMING SOON</span>
-                </button>
-              )}
+              ) : null}
 
               {project.githubUrl ? (
                 <a
@@ -158,14 +146,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
                   <GithubIcon size={14} />
                   <span>GITHUB REPO</span>
                 </a>
-              ) : (
-                <button
-                  disabled
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-transparent text-[#D7E2EA]/40 border border-[#D7E2EA]/10 font-bold text-xs tracking-widest uppercase cursor-not-allowed"
-                >
-                  <span>SOURCE — COMING SOON</span>
-                </button>
-              )}
+              ) : null}
             </div>
           </div>
 

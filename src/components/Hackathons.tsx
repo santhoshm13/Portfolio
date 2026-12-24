@@ -33,9 +33,9 @@ export const Hackathons: React.FC = () => {
 
       {/* Heading */}
       <FadeIn delay={0.1}>
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12 sm:mb-16">
+        <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-8 mb-12 sm:mb-16">
           <div>
-            <h2 className="text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-black uppercase font-kanit tracking-tighter text-[#D7E2EA]">
+            <h2 className="text-[min(9.5vw,5.25rem)] font-black uppercase font-kanit tracking-tighter text-[#D7E2EA]">
               HACKATHONS <br />
               <span className="metallic-text">& COMPETITIONS</span>
             </h2>
@@ -106,8 +106,8 @@ export const Hackathons: React.FC = () => {
               </div>
 
               <div className="mt-6 pt-4 border-t border-[#D7E2EA]/10 flex items-center justify-between text-[11px] font-mono text-[#D7E2EA]/40 uppercase">
-                <span>PARTICIPANT</span>
-                <span className="group-hover:text-[#D7E2EA] transition-colors">ATTENDED</span>
+                <span>{item.finalist ? 'FINALIST' : 'PARTICIPANT'}</span>
+                <span className="group-hover:text-[#D7E2EA] transition-colors">{item.finalist ? <Trophy size={16} /> : 'ATTENDED'}</span>
               </div>
             </motion.div>
           </FadeIn>

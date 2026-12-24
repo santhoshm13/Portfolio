@@ -17,8 +17,8 @@ export const experiences: Experience[] = [
     organization: "Cloudstier Solutions Pvt. Ltd.",
     companyUrl: "https://www.cloudstier.com/",
     location: "Tirupattur, Tamil Nadu, India",
-    period: "Present",
-    isCurrent: true,
+    period: "26 Oct – 26 Nov 2026",
+    isCurrent: false,
     domain: "Full Stack Development",
     technologies: [
       "Frontend Development",
@@ -27,6 +27,6 @@ export const experiences: Experience[] = [
       "Software Workflows",
     ],
     description:
-      "Currently working as a Full Stack Development Intern at Cloudstier Solutions, gaining practical industry experience in frontend and backend development, building web applications, and understanding real-world software development workflows.",
+      "Completed full-stack training in React.js, Node.js and MySQL, building interfaces, working with server-side code and learning relational database design.",
   },
 ];

@@ -2,6 +2,7 @@ import React from 'react';
 import { ScrollProgress } from './components/ScrollProgress';
 import { CustomCursor } from './components/CustomCursor';
 import { Navbar } from './components/Navbar';
+import { SanthoshSearch } from './components/SanthoshSearch';
 import { Hero } from './components/Hero';
 import { TechMarquee } from './components/TechMarquee';
 import { About } from './components/About';
@@ -27,6 +28,9 @@ export const App: React.FC = () => {
       <Navbar />
 
       <main>
+        {/* 1.5 santhosh.exe — Personal Portfolio Search Engine */}
+        <SanthoshSearch />
+
         {/* 2. Hero */}
         <Hero />
 

@@ -1,4 +1,5 @@
 export interface Project {
+  id: string;
   number: string;
   title: string;
   category: string;
@@ -13,6 +14,7 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    id: "proj-datagenie",
     number: "01",
     title: "DATAGENIE",
     category: "AI & DATA ANALYTICS • WEB PLATFORM",
@@ -32,10 +34,11 @@ export const projects: Project[] = [
       "REST APIs",
     ],
     liveUrl: "https://datagenie-eight.vercel.app/",
-    githubUrl: "https://github.com/santhoshm13",
+    githubUrl: "https://github.com/santhoshm13/data-genie",
     accentColor: "#818cf8",
   },
   {
+    id: "proj-cognivue",
     number: "02",
     title: "COGNIVUE",
     category: "AI / LLM • PRODUCT DATA ENRICHMENT PLATFORM",
@@ -62,6 +65,7 @@ export const projects: Project[] = [
     accentColor: "#a855f7",
   },
   {
+    id: "proj-queuecure",
     number: "03",
     title: "QUEUE CURE '26",
     category: "HEALTHCARE • REAL-TIME SYSTEM",
@@ -78,6 +82,7 @@ export const projects: Project[] = [
     accentColor: "#38bdf8",
   },
   {
+    id: "proj-civiconnect",
     number: "04",
     title: "CIVICONNECT",
     category: "CIVIC TECH • AI",
@@ -105,6 +110,7 @@ export const projects: Project[] = [
     accentColor: "#34d399",
   },
   {
+    id: "proj-sakhi",
     number: "05",
     title: "SAKHI",
     category: "WOMEN'S HEALTH • AGENTIC AI",
@@ -129,6 +135,7 @@ export const projects: Project[] = [
     accentColor: "#f43f5e",
   },
   {
+    id: "proj-fleetx",
     number: "06",
     title: "FLEETX",
     category: "LOGISTICS • TRANSPORT OPERATIONS PLATFORM",
@@ -150,9 +157,11 @@ export const projects: Project[] = [
     ],
     liveUrl: null,
     githubUrl: "https://github.com/balajisabk32-cmd/FleetX",
+    statusText: "SOURCE AVAILABLE",
     accentColor: "#06b6d4",
   },
   {
+    id: "proj-tntourism",
     number: "07",
     title: "TN TOURISM",
     category: "TOURISM • JAVA FULL STACK",

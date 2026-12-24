@@ -24,7 +24,7 @@ export const Certifications: React.FC = () => {
       {/* Heading */}
       <FadeIn delay={0.1}>
         <div className="mb-12 sm:mb-16">
-          <h2 className="text-6xl sm:text-8xl md:text-9xl font-black uppercase font-kanit tracking-tighter text-[#D7E2EA]">
+          <h2 className="text-[min(9.5vw,8rem)] font-black uppercase font-kanit tracking-tighter text-[#D7E2EA]">
             CERTIFICATIONS
           </h2>
         </div>

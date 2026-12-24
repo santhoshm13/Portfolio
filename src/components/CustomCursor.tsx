@@ -13,42 +13,48 @@ export const CustomCursor: React.FC = () => {
       return;
     }
 
-    const handleMouseMove = (e: MouseEvent) => {
-      setMousePosition({ x: e.clientX, y: e.clientY });
-      if (!isVisible) setIsVisible(true);
+    let pointer: { x: number; y: number } | null = null;
+
+    const showCursor = () => {
+      if (!pointer) return;
+      const target = document.elementFromPoint(pointer.x, pointer.y);
+      setIsHovered(Boolean(target?.closest('a, button, [role="button"], .cursor-pointer')));
+      setIsVisible(true);
     };
 
-    const handleMouseLeave = () => setIsVisible(false);
-    const handleMouseEnter = () => setIsVisible(true);
+    const trackMouse = (event: MouseEvent) => {
+      pointer = { x: event.clientX, y: event.clientY };
+      setMousePosition(pointer);
+      showCursor();
+    };
 
-    const handleElementHover = (e: MouseEvent) => {
-      const target = e.target as HTMLElement | null;
-      if (
-        target?.closest('a') ||
-        target?.closest('button') ||
-        target?.closest('input') ||
-        target?.closest('textarea') ||
-        target?.closest('[role="button"]') ||
-        target?.classList.contains('cursor-pointer')
-      ) {
-        setIsHovered(true);
-      } else {
-        setIsHovered(false);
+    const hideWhileTyping = (event: Event) => {
+      if (event.target instanceof Element && event.target.closest('input, textarea, [contenteditable="true"]')) {
+        setIsVisible(false);
       }
     };
 
-    window.addEventListener('mousemove', handleMouseMove);
-    window.addEventListener('mouseover', handleElementHover);
-    document.addEventListener('mouseleave', handleMouseLeave);
-    document.addEventListener('mouseenter', handleMouseEnter);
+    const leave = () => {
+      pointer = null;
+      setIsVisible(false);
+    };
+
+    window.addEventListener('mousemove', trackMouse);
+    window.addEventListener('mousedown', trackMouse);
+    window.addEventListener('wheel', trackMouse, { passive: true });
+    window.addEventListener('scroll', showCursor, { capture: true, passive: true });
+    document.addEventListener('input', hideWhileTyping);
+    document.addEventListener('mouseleave', leave);
 
     return () => {
-      window.removeEventListener('mousemove', handleMouseMove);
-      window.removeEventListener('mouseover', handleElementHover);
-      document.removeEventListener('mouseleave', handleMouseLeave);
-      document.removeEventListener('mouseenter', handleMouseEnter);
+      window.removeEventListener('mousemove', trackMouse);
+      window.removeEventListener('mousedown', trackMouse);
+      window.removeEventListener('wheel', trackMouse);
+      window.removeEventListener('scroll', showCursor, true);
+      document.removeEventListener('input', hideWhileTyping);
+      document.removeEventListener('mouseleave', leave);
     };
-  }, [isVisible]);
+  }, []);
 
   if (shouldReduceMotion || !isVisible) {
     return null;
@@ -58,7 +64,8 @@ export const CustomCursor: React.FC = () => {
     <>
       {/* Center dot */}
       <motion.div
-        className="fixed top-0 left-0 w-2 h-2 bg-[#D7E2EA] rounded-full pointer-events-none z-[9999] mix-blend-difference hidden md:block"
+        aria-hidden="true"
+        className="cursor-decoration fixed top-0 left-0 w-2 h-2 bg-[#D7E2EA] rounded-full pointer-events-none z-[9999] mix-blend-difference hidden md:block"
         animate={{
           x: mousePosition.x - 4,
           y: mousePosition.y - 4,
@@ -68,7 +75,8 @@ export const CustomCursor: React.FC = () => {
       />
       {/* Outer follow circle */}
       <motion.div
-        className="fixed top-0 left-0 rounded-full pointer-events-none z-[9998] border border-[#D7E2EA]/60 hidden md:block"
+        aria-hidden="true"
+        className="cursor-decoration fixed top-0 left-0 rounded-full pointer-events-none z-[9998] border border-[#D7E2EA]/60 hidden md:block"
         animate={{
           x: mousePosition.x - (isHovered ? 24 : 14),
           y: mousePosition.y - (isHovered ? 24 : 14),

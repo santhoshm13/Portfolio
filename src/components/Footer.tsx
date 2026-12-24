@@ -16,7 +16,7 @@ export const Footer: React.FC = () => {
               SANTHOSH M
             </span>
             <p className="text-xs font-mono text-[#D7E2EA]/50 uppercase tracking-widest mt-1">
-              FULL-STACK DEVELOPER & ML ENTHUSIAST
+              CS STUDENT • FULL-STACK DEVELOPMENT & AI/ML
             </p>
           </div>
 
@@ -45,14 +45,22 @@ export const Footer: React.FC = () => {
             >
               LEETCODE
             </a>
-            <button
-              onClick={() => {
-                navigator.clipboard.writeText('santhoshmohan1323@gmail.com');
-              }}
-              className="hover:text-white transition-colors uppercase tracking-widest cursor-pointer"
+            <a
+              href="mailto:santhoshmohan1323@gmail.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-white transition-colors"
             >
               EMAIL
-            </button>
+            </a>
+            <a
+              href="https://wa.me/918438130823"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-emerald-400 transition-colors"
+            >
+              WHATSAPP
+            </a>
             <button
               onClick={scrollToTop}
               className="flex items-center gap-1 text-[#D7E2EA]/40 hover:text-white transition-colors cursor-pointer"

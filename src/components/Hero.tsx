@@ -13,7 +13,7 @@ export const Hero: React.FC = () => {
   const easeCurve: [number, number, number, number] = [0.25, 0.1, 0.25, 1];
 
   return (
-    <section className="relative min-h-screen w-full flex flex-col justify-between pt-24 sm:pt-28 pb-10 px-6 sm:px-8 md:px-12 max-w-7xl mx-auto overflow-hidden">
+    <section id="portfolio" className="relative min-h-screen w-full flex flex-col justify-between pt-24 sm:pt-28 pb-10 px-6 sm:px-8 md:px-12 max-w-7xl mx-auto overflow-hidden">
 
       {/* Background atmospheric ambient glows */}
       <div className="absolute top-16 right-0 w-[650px] h-[650px] bg-gradient-to-br from-[#BBCCD7]/10 via-[#646973]/5 to-transparent rounded-full blur-3xl pointer-events-none -z-10" />
@@ -22,8 +22,8 @@ export const Hero: React.FC = () => {
       {/* Top micro metadata header */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: 0.2, ease: easeCurve }}
+        viewport={{ once: true, amount: 0.12 }} whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8, delay: 0, ease: easeCurve }}
         className="flex flex-wrap items-center justify-between gap-4 border-b border-[#D7E2EA]/10 pb-5 text-xs sm:text-sm font-mono tracking-widest text-[#D7E2EA]/60 uppercase z-10"
       >
         <div className="flex items-center gap-2">
@@ -42,8 +42,8 @@ export const Hero: React.FC = () => {
           {/* Main Massive Metallic Heading */}
           <motion.div
             initial={{ opacity: 0, y: 50 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.35, ease: easeCurve }}
+            viewport={{ once: true, amount: 0.12 }} whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, delay: 0.08, ease: easeCurve }}
             className="select-none"
           >
             <h1 className="font-kanit font-black tracking-[-0.03em] leading-[0.9] uppercase text-[13vw] sm:text-[11vw] md:text-[8vw] lg:text-[4.4vw] xl:text-[4.6vw]">
@@ -57,8 +57,8 @@ export const Hero: React.FC = () => {
           {/* Subheading and description */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.55, ease: easeCurve }}
+            viewport={{ once: true, amount: 0.12 }} whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.13, ease: easeCurve }}
             className="mt-6 sm:mt-8 max-w-xl"
           >
             <p className="text-lg sm:text-xl md:text-2xl font-medium tracking-tight text-[#D7E2EA]">
@@ -72,8 +72,8 @@ export const Hero: React.FC = () => {
           {/* CTA Buttons */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.7, ease: easeCurve }}
+            viewport={{ once: true, amount: 0.12 }} whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.18, ease: easeCurve }}
             className="mt-8 sm:mt-10 flex flex-wrap items-center gap-4 sm:gap-6"
           >
             <button
@@ -99,8 +99,8 @@ export const Hero: React.FC = () => {
         {/* Right Column: Frameless Editorial Studio Portrait */}
         <motion.div
           initial={{ opacity: 0, scale: 0.96, y: 20 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.45, ease: easeCurve }}
+          viewport={{ once: true, amount: 0.12 }} whileInView={{ opacity: 1, scale: 1, y: 0 }}
+          transition={{ duration: 1, delay: 0.12, ease: easeCurve }}
           className="lg:col-span-6 xl:col-span-6 flex flex-col items-center lg:items-end justify-center relative w-full"
         >
           {/* Subtle Ambient Radial Backlight behind portrait */}
@@ -122,8 +122,8 @@ export const Hero: React.FC = () => {
       {/* Hero Bottom Footer / Scroll Indicator */}
       <motion.div
         initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1, delay: 0.9, ease: easeCurve }}
+        viewport={{ once: true, amount: 0.12 }} whileInView={{ opacity: 1 }}
+        transition={{ duration: 1, delay: 0, ease: easeCurve }}
         className="pt-5 border-t border-[#D7E2EA]/10 flex items-center justify-between text-xs font-mono tracking-widest text-[#D7E2EA]/50 uppercase z-10"
       >
         <div className="hidden sm:flex items-center gap-3">

@@ -1,8 +1,10 @@
+import './Navbar.css';
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 
 const NAV_LINKS = [
+  { name: 'SEARCH', href: '#search' },
   { name: 'ABOUT', href: '#about' },
   { name: 'SKILLS', href: '#skills' },
   { name: 'EXPERIENCE', href: '#experience' },
@@ -25,7 +27,7 @@ export const Navbar: React.FC = () => {
       }
 
       // Check current section
-      const sections = ['about', 'skills', 'experience', 'projects', 'hackathons', 'education', 'certifications', 'contact'];
+      const sections = ['search', 'about', 'skills', 'experience', 'projects', 'hackathons', 'education', 'certifications', 'contact'];
       for (const section of sections) {
         const el = document.getElementById(section);
         if (el) {
@@ -38,6 +40,7 @@ export const Navbar: React.FC = () => {
       }
     };
 
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -57,18 +60,16 @@ export const Navbar: React.FC = () => {
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-          isScrolled
-            ? 'py-3.5 bg-[#0C0C0C]/85 backdrop-blur-md border-b border-[#D7E2EA]/10 shadow-2xl shadow-black/50'
-            : 'py-6 bg-transparent border-b border-transparent'
-        }`}
+        className="glass-nav fixed z-40 inset-x-3 sm:inset-x-6 mx-auto max-w-7xl"
+        data-scrolled={isScrolled}
       >
-        <div className="max-w-7xl mx-auto px-6 sm:px-8 md:px-12 flex items-center justify-between">
+        <div className="px-4 sm:px-7 flex items-center justify-between">
           {/* Logo / Name */}
           <a
-            href="#"
+            href="#search"
             onClick={(e) => {
               e.preventDefault();
+              setMobileMenuOpen(false);
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
             className="group flex items-center gap-2 text-lg sm:text-xl font-extrabold tracking-wider text-[#D7E2EA] hover:text-white transition-colors"
@@ -80,7 +81,7 @@ export const Navbar: React.FC = () => {
           </a>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden md:flex items-center gap-8 lg:gap-10">
+          <nav className="hidden lg:flex items-center gap-5 xl:gap-9">
             {NAV_LINKS.map((link) => {
               const isActive = activeSection === link.href.substring(1);
               return (
@@ -88,10 +89,10 @@ export const Navbar: React.FC = () => {
                   key={link.name}
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.href)}
-                  className={`text-xs lg:text-sm font-medium tracking-[0.2em] transition-all duration-300 relative py-1 ${
+                  className={`text-xs xl:text-sm font-medium tracking-[0.2em] transition-all duration-300 relative py-1 ${
                     isActive
                       ? 'text-white font-semibold'
-                      : 'text-[#D7E2EA]/60 hover:text-[#D7E2EA]'
+                      : 'text-white/80 hover:text-white'
                   }`}
                 >
                   {link.name}
@@ -110,7 +111,8 @@ export const Navbar: React.FC = () => {
           {/* Mobile Hamburger Button */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 text-[#D7E2EA] hover:text-white focus:outline-none"
+            className="lg:hidden p-2 text-[#D7E2EA] hover:text-white focus:outline-none"
+            aria-expanded={mobileMenuOpen}
             aria-label="Toggle navigation menu"
           >
             {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
@@ -126,7 +128,7 @@ export const Navbar: React.FC = () => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.3, ease: [0.25, 0.1, 0.25, 1] }}
-            className="fixed inset-0 z-30 bg-[#0C0C0C]/95 backdrop-blur-xl pt-28 px-8 pb-12 flex flex-col justify-between md:hidden border-b border-[#D7E2EA]/15"
+            className="fixed inset-0 z-30 overflow-y-auto bg-black/80 backdrop-blur-2xl pt-28 px-8 pb-12 flex flex-col justify-between lg:hidden border-b border-[#D7E2EA]/15"
           >
             <div className="flex flex-col gap-6">
               <span className="text-xs uppercase tracking-[0.25em] text-[#D7E2EA]/40 font-mono">
@@ -152,7 +154,6 @@ export const Navbar: React.FC = () => {
 
             <div className="border-t border-[#D7E2EA]/10 pt-6 flex flex-col gap-2 text-xs font-mono text-[#D7E2EA]/50">
               <p>CHENNAI INSTITUTE OF TECHNOLOGY</p>
-              <p>SANTHOSHMOHAN1323@GMAIL.COM</p>
             </div>
           </motion.div>
         )}
