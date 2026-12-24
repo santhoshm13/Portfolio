@@ -277,20 +277,23 @@ export const SanthoshSearch: React.FC = () => {
       />
 
       <div
-        className={`relative z-10 mx-auto w-full transition-all duration-500 ${
+        className={`relative z-10 mx-auto w-full ${
           hasResultView ? 'max-w-6xl min-h-[85svh]' : 'max-w-3xl flex flex-col items-center'
         }`}
       >
         {/* Identity Header */}
         <motion.div
-          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          key={hasResultView ? "compact" : "intro"}
+          initial={shouldReduceMotion ? false : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.22 }}
           className={`flex flex-col items-center text-center ${
             hasResultView ? 'results-identity mb-5' : 'mb-5 sm:mb-6'
           }`}
         >
           {/* Portrait Identity Emblem — ASCII monochrome art on pure black */}
           <div
-            className={`relative rounded-xl overflow-hidden bg-[#000000] transition-all duration-500 ${
+            className={`relative rounded-xl overflow-hidden bg-[#000000] ${
               hasResultView
                 ? 'w-16 h-16 sm:w-20 sm:h-20 mb-3'
                 : 'intro-face w-28 h-28 sm:w-32 sm:h-32 mb-5'
@@ -318,7 +321,7 @@ export const SanthoshSearch: React.FC = () => {
           </div>
 
           <h1
-            className={`font-kanit font-black tracking-tight transition-all duration-500 ${
+            className={`font-kanit font-black tracking-tight ${
               hasResultView
                 ? 'text-3xl sm:text-4xl'
                 : 'intro-name'
@@ -347,6 +350,10 @@ export const SanthoshSearch: React.FC = () => {
 
         {/* Prominent Monochrome Search Bar */}
         <motion.form
+          layout={shouldReduceMotion ? false : 'position'}
+          layoutDependency={hasResultView}
+          transition={{ layout: { duration: 0.32, ease: [0.22, 1, 0.36, 1] } }}
+          aria-busy={isLoading}
           onSubmit={handleSubmit}
           role="search"
           aria-label="Search santhosh.exe"
@@ -396,7 +403,7 @@ export const SanthoshSearch: React.FC = () => {
               {isLoading ? (
                 <>
                   <Loader2 size={14} className="animate-spin" />
-                  <span className="hidden sm:inline">Searching</span>
+                  <span className="hidden sm:inline">Search</span>
                 </>
               ) : (
                 <>
@@ -419,359 +426,348 @@ export const SanthoshSearch: React.FC = () => {
         </motion.form>
 
         {/* Suggested Searches (Intro state) */}
-        <AnimatePresence initial={false}>
-          {!hasResultView && (
-            <motion.div
-              key="suggestions-intro"
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.25 }}
-              className="mt-5 sm:mt-6 max-w-2xl mx-auto w-full"
+        {!hasResultView && (
+          <motion.div
+            key="suggestions-intro"
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.25 }}
+            className="intro-suggestions mt-5 sm:mt-6 max-w-2xl mx-auto w-full"
+          >
+            <div
+              role="listbox"
+              aria-label="Suggested searches"
+              className="flex flex-wrap justify-center gap-2"
             >
-              <div
-                role="listbox"
-                aria-label="Suggested searches"
-                className="flex flex-wrap justify-center gap-2"
-              >
-                {SUGGESTED_SEARCHES.map((suggestion, idx) => {
-                  const isActive = idx === activeSuggestionIdx;
-                  return (
-                    <button
-                      key={suggestion}
-                      type="button"
-                      role="option"
-                      aria-selected={isActive}
-                      onClick={() => void executeSearch(suggestion)}
-                      className={`px-3.5 py-1.5 rounded-full text-xs border transition-all duration-200 cursor-pointer ${
-                        isActive
-                          ? 'bg-white text-black border-white font-medium'
-                          : 'bg-[#080808] text-zinc-300 border-white/15 hover:border-white/50 hover:text-white hover:bg-white/[0.05]'
-                      }`}
-                    >
-                      {suggestion}
-                    </button>
-                  );
-                })}
-              </div>
+              {SUGGESTED_SEARCHES.map((suggestion, idx) => {
+                const isActive = idx === activeSuggestionIdx;
+                return (
+                  <button
+                    key={suggestion}
+                    type="button"
+                    role="option"
+                    aria-selected={isActive}
+                    onClick={() => void executeSearch(suggestion)}
+                    className={`px-3.5 py-1.5 rounded-full text-xs border transition-all duration-200 cursor-pointer ${
+                      isActive
+                        ? 'bg-white text-black border-white font-medium'
+                        : 'bg-[#080808] text-zinc-300 border-white/15 hover:border-white/50 hover:text-white hover:bg-white/[0.05]'
+                    }`}
+                  >
+                    {suggestion}
+                  </button>
+                );
+              })}
+            </div>
 
-              <div className="intro-actions mt-7 flex flex-wrap justify-center gap-3">
-                <button type="button" onClick={() => scrollToAnchor('#projects')}
-                  className="group flex items-center gap-2 rounded-full bg-neutral-200 text-black px-5 py-3 text-sm font-medium transition hover:bg-white">
-                  View projects <ArrowUpRight size={17} className="transition-transform group-hover:rotate-45" />
-                </button>
-                <button type="button" onClick={() => scrollToAnchor('#portfolio')}
-                  className="group flex items-center gap-2 rounded-full border border-white/25 bg-black px-5 py-3 text-sm transition hover:border-white">
-                  My story <ChevronDown size={17} className="transition-transform group-hover:translate-y-1" />
-                </button>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+            <div className="intro-actions mt-7 flex flex-wrap justify-center gap-3">
+              <button type="button" onClick={() => scrollToAnchor('#projects')}
+                className="group flex items-center gap-2 rounded-full bg-neutral-200 text-black px-5 py-3 text-sm font-medium transition hover:bg-white">
+                View projects <ArrowUpRight size={17} className="transition-transform group-hover:rotate-45" />
+              </button>
+              <button type="button" onClick={() => scrollToAnchor('#portfolio')}
+                className="group flex items-center gap-2 rounded-full border border-white/25 bg-black px-5 py-3 text-sm transition hover:border-white">
+                Explore portfolio <ChevronDown size={17} className="transition-transform group-hover:translate-y-1" />
+              </button>
+            </div>
+          </motion.div>
+        )}
 
         {/* Loading State */}
-        <AnimatePresence>
-          {isLoading && (
-            <motion.div
-              key="loading"
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0 }}
-              className="mt-10 max-w-5xl mx-auto rounded-2xl border border-white/15 bg-[#080808] p-6 sm:p-8"
-              role="status"
-              aria-live="polite"
-            >
-              <div className="flex items-center gap-3 text-xs font-mono uppercase tracking-[0.2em] text-zinc-400 mb-6">
-                <Loader2 size={14} className="animate-spin text-white" />
-                <span>Searching the portfolio…</span>
-              </div>
-              <div className="space-y-3 animate-pulse">
-                <div className="h-4 w-3/4 rounded bg-white/10" />
-                <div className="h-4 w-full rounded bg-white/10" />
-                <div className="h-4 w-5/6 rounded bg-white/10" />
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+        {isLoading && (
+          <motion.div
+            key="loading"
+            initial={shouldReduceMotion ? false : { opacity: 0 }}
+            transition={{ delay: 0.16, duration: 0.15 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="mt-6 sm:mt-8 max-w-5xl mx-auto rounded-2xl border border-white/15 bg-[#080808] p-6 sm:p-8"
+            role="status"
+            aria-live="polite"
+          >
+            <div className="flex items-center gap-3 text-xs font-mono uppercase tracking-[0.2em] text-zinc-400 mb-6">
+              <Loader2 size={14} className="animate-spin text-white" />
+              <span>Searching the portfolio…</span>
+            </div>
+            <div className="space-y-3 animate-pulse">
+              <div className="h-4 w-3/4 rounded bg-white/10" />
+              <div className="h-4 w-full rounded bg-white/10" />
+              <div className="h-4 w-5/6 rounded bg-white/10" />
+            </div>
+          </motion.div>
+        )}
 
         {/* Graceful Error State */}
-        <AnimatePresence>
-          {error && !isLoading && (
-            <motion.div
-              key="error"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0 }}
-              role="alert"
-              className="mt-10 max-w-3xl mx-auto rounded-2xl border border-white/25 bg-[#0A0A0A] p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
-            >
-              <div className="flex items-start gap-3">
-                <AlertCircle size={18} className="text-zinc-300 mt-0.5 shrink-0" />
-                <div>
-                  <p className="text-sm font-medium text-white">Search could not be completed</p>
-                  <p className="text-xs sm:text-sm text-zinc-400 mt-1">{error}</p>
-                </div>
+        {error && !isLoading && (
+          <motion.div
+            key="error"
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            role="alert"
+            className="mt-10 max-w-3xl mx-auto rounded-2xl border border-white/25 bg-[#0A0A0A] p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+          >
+            <div className="flex items-start gap-3">
+              <AlertCircle size={18} className="text-zinc-300 mt-0.5 shrink-0" />
+              <div>
+                <p className="text-sm font-medium text-white">Search could not be completed</p>
+                <p className="text-xs sm:text-sm text-zinc-400 mt-1">{error}</p>
               </div>
-              <div className="flex items-center gap-2 shrink-0">
-                {lastSubmittedQuery && (
-                  <button
-                    type="button"
-                    onClick={() => void executeSearch(lastSubmittedQuery)}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-white text-black text-xs font-semibold hover:bg-zinc-200 transition-colors cursor-pointer"
-                  >
-                    <RotateCcw size={13} />
-                    <span>Retry</span>
-                  </button>
-                )}
+            </div>
+            <div className="flex items-center gap-2 shrink-0">
+              {lastSubmittedQuery && (
                 <button
                   type="button"
-                  onClick={handleClear}
-                  className="px-4 py-2 rounded-lg border border-white/20 text-xs text-zinc-300 hover:text-white hover:border-white/50 transition-colors cursor-pointer"
+                  onClick={() => void executeSearch(lastSubmittedQuery)}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-white text-black text-xs font-semibold hover:bg-zinc-200 transition-colors cursor-pointer"
                 >
-                  Clear
+                  <RotateCcw size={13} />
+                  <span>Retry</span>
                 </button>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+              )}
+              <button
+                type="button"
+                onClick={handleClear}
+                className="px-4 py-2 rounded-lg border border-white/20 text-xs text-zinc-300 hover:text-white hover:border-white/50 transition-colors cursor-pointer"
+              >
+                Clear
+              </button>
+            </div>
+          </motion.div>
+        )}
 
         {/* Structured Search Results View */}
-        <AnimatePresence>
-          {result && !isLoading && (
-            <motion.div
-              key={`result-${result.query}`}
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-6 sm:mt-8"
-            >
-              {/* Results Metadata Bar */}
-              <div className="flex flex-wrap items-center justify-between gap-3 pb-4 mb-6 border-b border-white/10">
-                <div className="flex flex-wrap items-center gap-2.5 text-[11px] font-mono uppercase tracking-[0.18em]">
-                  {badge && (
-                    <span
-                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border ${
-                        badge.subtle
-                          ? 'border-white/15 bg-zinc-950 text-zinc-400'
-                          : 'border-white/30 bg-white/10 text-white'
-                      }`}
-                    >
-                      <ShieldCheck size={12} />
-                      {badge.label}
-                    </span>
-                  )}
-                </div>
-
-                <button
-                  type="button"
-                  onClick={handleClear}
-                  className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-widest text-zinc-400 hover:text-white transition-colors cursor-pointer"
-                >
-                  <X size={13} />
-                  <span>New Search</span>
-                </button>
+        {result && !isLoading && (
+          <motion.div
+            key={`result-${result.query}`}
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-6 sm:mt-8"
+          >
+            {/* Results Metadata Bar */}
+            <div className="flex flex-wrap items-center justify-between gap-3 pb-4 mb-6 border-b border-white/10">
+              <div className="flex flex-wrap items-center gap-2.5 text-[11px] font-mono uppercase tracking-[0.18em]">
+                {badge && (
+                  <span
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border ${
+                      badge.subtle
+                        ? 'border-white/15 bg-zinc-950 text-zinc-400'
+                        : 'border-white/30 bg-white/10 text-white'
+                    }`}
+                  >
+                    <ShieldCheck size={12} />
+                    {badge.label}
+                  </span>
+                )}
               </div>
 
-              {/* Partial-Scope Notice (for MIXED queries) */}
-              {result.scopeNote && (
-                <div className="mb-6 rounded-xl border border-white/15 bg-[#0C0C0C] px-4 py-3 text-xs sm:text-sm text-zinc-300">
-                  <strong className="text-white font-medium">Scope note:</strong>{' '}
-                  {result.scopeNote}
-                </div>
-              )}
+              <button
+                type="button"
+                onClick={handleClear}
+                className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-widest text-zinc-400 hover:text-white transition-colors cursor-pointer"
+              >
+                <X size={13} />
+                <span>New Search</span>
+              </button>
+            </div>
 
-              {/* Main Two-Column Search Engine Grid */}
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-                {/* Left Main Results Column */}
-                <div className={sections.length || result.projects.length || result.links.length ? 'lg:col-span-8 space-y-6' : 'lg:col-span-12 space-y-6'}>
-                  {/* Direct Grounded Answer */}
-                  <div className="rounded-2xl border border-white/15 bg-[#070707] p-5 sm:p-7">
-                    <p className="text-[11px] font-mono uppercase tracking-[0.22em] text-zinc-500 mb-3">
-                      Direct Answer
-                    </p>
-                    <SafeMarkdown content={result.answer} />
-                  </div>
-
-                  {/* Technology Badges Strip */}
-                  {result.projects.length < 2 && result.skills.length > 0 && (
-                    <div className="rounded-2xl border border-white/12 bg-[#060606] p-5 sm:p-6">
-                      <p className="text-[11px] font-mono uppercase tracking-[0.22em] text-zinc-500 mb-3.5">
-                        Technologies Referenced
-                      </p>
-                      <div className="flex flex-wrap gap-2">
-                        {result.skills.map((tech) => (
-                          <span
-                            key={tech}
-                            className="px-3 py-1 rounded-full bg-white/[0.04] border border-white/15 text-xs font-mono text-zinc-200"
-                          >
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-
-                  {/* Public Resume Card */}
-                  {result.showResume && result.resumeUrl && (
-                    <div className="rounded-2xl border border-white/20 bg-[#0A0A0A] p-5 sm:p-6">
-                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                        <div className="flex items-start gap-3.5">
-                          <div className="p-2.5 rounded-xl border border-white/15 bg-white/[0.04] shrink-0">
-                            <FileText size={20} className="text-white" />
-                          </div>
-                          <div>
-                            <h3 className="text-base font-semibold text-white">
-                              Santhosh M — Public Resume (PDF)
-                            </h3>
-                            <p className="text-xs text-zinc-400 mt-1 leading-relaxed">
-                              Public resume PDF with clickable email, WhatsApp, GitHub, LinkedIn, and LeetCode links.
-                            </p>
-                          </div>
-                        </div>
-
-                        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-                          <button
-                            type="button"
-                            onClick={() => setResumeModalOpen(true)}
-                            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-white/25 text-xs font-medium text-white hover:bg-white/10 transition-colors cursor-pointer"
-                          >
-                            <Eye size={14} />
-                            <span>Preview</span>
-                          </button>
-                          <a
-                            href={result.resumeUrl}
-                            download="Santhosh_M_Public_Resume.pdf"
-                            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-white text-black text-xs font-semibold hover:bg-zinc-200 transition-colors"
-                          >
-                            <Download size={14} />
-                            <span>Download</span>
-                          </a>
-                        </div>
-                      </div>
-                    </div>
-                  )}
-                </div>
-
-                <aside className="lg:col-span-4 space-y-5">
-                  {result.projects.length > 0 && (
-                    <div className="rounded-2xl border border-white/15 bg-[#070707] p-5">
-                      <h3 className="text-xs font-mono uppercase tracking-widest text-zinc-400">Project links</h3>
-                      <ul className="divide-y divide-white/10">
-                        {result.projects.map(project => (
-                          <li key={project.id} className="py-3 last:pb-0">
-                            <button type="button" className="flex w-full items-center justify-between text-left font-medium hover:underline"
-                              aria-label={'View ' + project.title + ' in portfolio'}
-                              onClick={() => scrollToAnchor(project.sectionAnchor, project.id)}>
-                              {project.title} <ArrowDown size={15} />
-                            </button>
-                            <div className="flex flex-wrap gap-x-5 text-sm text-zinc-300">
-                              {[{label:'Live demo', url:project.liveUrl}, {label:'GitHub', url:project.githubUrl}].map(({label, url}) => url && (
-                                <a key={url} href={url} target="_blank" rel="noopener noreferrer"
-                                  aria-label={project.title + ' — ' + label}
-                                  className="inline-flex items-center gap-1 py-1 hover:text-white hover:underline">
-                                  {label}<ArrowUpRight size={13} />
-                                </a>
-                              ))}
-                              {!project.liveUrl && !project.githubUrl && <span className="text-zinc-400">In development</span>}
-                            </div>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-                  {sections.length > 0 && (
-                    <div className="rounded-2xl border border-white/12 bg-[#070707] p-5">
-                      <p className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.2em] text-zinc-500 mb-3.5">
-                        <Layers size={12} />
-                        <span>Portfolio Sections</span>
-                      </p>
-                      <div className="space-y-2">
-                        {sections.map((section) => (
-                          <button
-                            key={section.anchor}
-                            type="button"
-                            onClick={() => scrollToAnchor(section.anchor)}
-                            className="w-full text-left px-3.5 py-2.5 rounded-xl border border-white/10 bg-[#0B0B0B] hover:border-white/35 transition-colors group cursor-pointer"
-                          >
-                            <div className="flex items-center justify-between text-sm font-medium text-zinc-100 group-hover:text-white">
-                              <span>{section.label}</span>
-                              <ArrowDown size={13} className="text-zinc-500 group-hover:text-white" />
-                            </div>
-                            <p className="text-[11px] text-zinc-500 mt-0.5 line-clamp-1">
-                              {section.summary}
-                            </p>
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-
-                  {result.links.length > 0 && (
-                    <div className="rounded-2xl border border-white/12 bg-[#070707] p-5">
-                      <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-zinc-500 mb-3.5">
-                        Related links
-                      </p>
-                      <ul className="space-y-2">
-                        {result.links.map((link) => {
-                          const isExternal = link.url.startsWith('https://') || link.url.startsWith('mailto:');
-                          return (
-                            <li key={link.url}>
-                              <a
-                                href={link.url}
-                                target={isExternal ? '_blank' : undefined}
-                                rel={isExternal ? 'noopener noreferrer' : undefined}
-                                className="flex items-center justify-between px-3.5 py-2 rounded-xl border border-white/10 bg-[#0B0B0B] text-xs sm:text-sm text-zinc-200 hover:text-white hover:border-white/35 transition-colors"
-                              >
-                                <span className="truncate">{link.label}</span>
-                                <ArrowUpRight size={13} className="text-zinc-500 shrink-0 ml-2" />
-                              </a>
-                            </li>
-                          );
-                        })}
-                      </ul>
-                    </div>
-                  )}
-
-                </aside>
+            {/* Partial-Scope Notice (for MIXED queries) */}
+            {result.scopeNote && (
+              <div className="mb-6 rounded-xl border border-white/15 bg-[#0C0C0C] px-4 py-3 text-xs sm:text-sm text-zinc-300">
+                <strong className="text-white font-medium">Scope note:</strong>{' '}
+                {result.scopeNote}
               </div>
+            )}
 
-              {/* Related Suggested Searches */}
-              {result.relatedQueries.length > 0 && (
-                <div className="mt-10 pt-6 border-t border-white/10">
+            {/* Main Two-Column Search Engine Grid */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+              {/* Left Main Results Column */}
+              <div className={sections.length || result.projects.length || result.links.length ? 'lg:col-span-8 space-y-6' : 'lg:col-span-12 space-y-6'}>
+                {/* Direct Grounded Answer */}
+                <div className="rounded-2xl border border-white/15 bg-[#070707] p-5 sm:p-7">
                   <p className="text-[11px] font-mono uppercase tracking-[0.22em] text-zinc-500 mb-3">
-                    Related searches
+                    Direct Answer
                   </p>
-                  <div className="flex flex-wrap gap-2">
-                    {result.relatedQueries.map((related) => (
-                      <button
-                        key={related}
-                        type="button"
-                        onClick={() => void executeSearch(related)}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-white/15 bg-[#0A0A0A] text-xs sm:text-sm text-zinc-300 hover:text-white hover:border-white/45 transition-colors cursor-pointer"
-                      >
-                        <Search size={12} className="text-zinc-500" />
-                        <span>{related}</span>
-                      </button>
-                    ))}
-                  </div>
+                  <SafeMarkdown content={result.answer} />
                 </div>
-              )}
 
-              {/* Classic Portfolio Navigation Link */}
-              <div className="mt-10 flex justify-center">
-                <button
-                  type="button"
-                  onClick={() => scrollToAnchor('#portfolio')}
-                  className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.2em] text-zinc-500 hover:text-white transition-colors cursor-pointer"
-                >
-                  <span>Continue to Full Portfolio</span>
-                  <ArrowDown size={13} />
-                </button>
+                {/* Technology Badges Strip */}
+                {result.projects.length < 2 && result.skills.length > 0 && (
+                  <div className="rounded-2xl border border-white/12 bg-[#060606] p-5 sm:p-6">
+                    <p className="text-[11px] font-mono uppercase tracking-[0.22em] text-zinc-500 mb-3.5">
+                      Technologies Referenced
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      {result.skills.map((tech) => (
+                        <span
+                          key={tech}
+                          className="px-3 py-1 rounded-full bg-white/[0.04] border border-white/15 text-xs font-mono text-zinc-200"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Public Resume Card */}
+                {result.showResume && result.resumeUrl && (
+                  <div className="rounded-2xl border border-white/20 bg-[#0A0A0A] p-5 sm:p-6">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                      <div className="flex items-start gap-3.5">
+                        <div className="p-2.5 rounded-xl border border-white/15 bg-white/[0.04] shrink-0">
+                          <FileText size={20} className="text-white" />
+                        </div>
+                        <div>
+                          <h3 className="text-base font-semibold text-white">
+                            Santhosh M — Public Resume (PDF)
+                          </h3>
+                          <p className="text-xs text-zinc-400 mt-1 leading-relaxed">
+                            Public resume PDF with clickable email, WhatsApp, GitHub, LinkedIn, and LeetCode links.
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                        <button
+                          type="button"
+                          onClick={() => setResumeModalOpen(true)}
+                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-white/25 text-xs font-medium text-white hover:bg-white/10 transition-colors cursor-pointer"
+                        >
+                          <Eye size={14} />
+                          <span>Preview</span>
+                        </button>
+                        <a
+                          href={result.resumeUrl}
+                          download="Santhosh_M_Public_Resume.pdf"
+                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-white text-black text-xs font-semibold hover:bg-zinc-200 transition-colors"
+                        >
+                          <Download size={14} />
+                          <span>Download</span>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                )}
               </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+
+              <aside className="lg:col-span-4 space-y-5">
+                {result.projects.length > 0 && (
+                  <div className="rounded-2xl border border-white/15 bg-[#070707] p-5">
+                    <h3 className="text-xs font-mono uppercase tracking-widest text-zinc-400">Project links</h3>
+                    <ul className="divide-y divide-white/10">
+                      {result.projects.map(project => (
+                        <li key={project.id} className="py-3 last:pb-0">
+                          <button type="button" className="flex w-full items-center justify-between text-left font-medium hover:underline"
+                            aria-label={'View ' + project.title + ' in portfolio'}
+                            onClick={() => scrollToAnchor(project.sectionAnchor, project.id)}>
+                            {project.title} <ArrowDown size={15} />
+                          </button>
+                          <div className="flex flex-wrap gap-x-5 text-sm text-zinc-300">
+                            {[{label:'Live demo', url:project.liveUrl}, {label:'GitHub', url:project.githubUrl}].map(({label, url}) => url && (
+                              <a key={url} href={url} target="_blank" rel="noopener noreferrer"
+                                aria-label={project.title + ' — ' + label}
+                                className="inline-flex items-center gap-1 py-1 hover:text-white hover:underline">
+                                {label}<ArrowUpRight size={13} />
+                              </a>
+                            ))}
+                            {!project.liveUrl && !project.githubUrl && <span className="text-zinc-400">In development</span>}
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                {sections.length > 0 && (
+                  <div className="rounded-2xl border border-white/12 bg-[#070707] p-5">
+                    <p className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.2em] text-zinc-500 mb-3.5">
+                      <Layers size={12} />
+                      <span>Portfolio Sections</span>
+                    </p>
+                    <div className="space-y-2">
+                      {sections.map((section) => (
+                        <button
+                          key={section.anchor}
+                          type="button"
+                          onClick={() => scrollToAnchor(section.anchor)}
+                          className="w-full text-left px-3.5 py-2.5 rounded-xl border border-white/10 bg-[#0B0B0B] hover:border-white/35 transition-colors group cursor-pointer"
+                        >
+                          <div className="flex items-center justify-between text-sm font-medium text-zinc-100 group-hover:text-white">
+                            <span>{section.label}</span>
+                            <ArrowDown size={13} className="text-zinc-500 group-hover:text-white" />
+                          </div>
+                          <p className="text-[11px] text-zinc-500 mt-0.5 line-clamp-1">
+                            {section.summary}
+                          </p>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {result.links.length > 0 && (
+                  <div className="rounded-2xl border border-white/12 bg-[#070707] p-5">
+                    <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-zinc-500 mb-3.5">
+                      Related links
+                    </p>
+                    <ul className="space-y-2">
+                      {result.links.map((link) => {
+                        const isExternal = link.url.startsWith('https://') || link.url.startsWith('mailto:');
+                        return (
+                          <li key={link.url}>
+                            <a
+                              href={link.url}
+                              target={isExternal ? '_blank' : undefined}
+                              rel={isExternal ? 'noopener noreferrer' : undefined}
+                              className="flex items-center justify-between px-3.5 py-2 rounded-xl border border-white/10 bg-[#0B0B0B] text-xs sm:text-sm text-zinc-200 hover:text-white hover:border-white/35 transition-colors"
+                            >
+                              <span className="truncate">{link.label}</span>
+                              <ArrowUpRight size={13} className="text-zinc-500 shrink-0 ml-2" />
+                            </a>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+                )}
+
+              </aside>
+            </div>
+
+            {/* Related Suggested Searches */}
+            {result.relatedQueries.length > 0 && (
+              <div className="mt-10 pt-6 border-t border-white/10">
+                <p className="text-[11px] font-mono uppercase tracking-[0.22em] text-zinc-500 mb-3">
+                  Related searches
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {result.relatedQueries.map((related) => (
+                    <button
+                      key={related}
+                      type="button"
+                      onClick={() => void executeSearch(related)}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-white/15 bg-[#0A0A0A] text-xs sm:text-sm text-zinc-300 hover:text-white hover:border-white/45 transition-colors cursor-pointer"
+                    >
+                      <Search size={12} className="text-zinc-500" />
+                      <span>{related}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Classic Portfolio Navigation Link */}
+            <div className="mt-10 flex justify-center">
+              <button
+                type="button"
+                onClick={() => scrollToAnchor('#portfolio')}
+                className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.2em] text-zinc-500 hover:text-white transition-colors cursor-pointer"
+              >
+                <span>Continue to Full Portfolio</span>
+                <ArrowDown size={13} />
+              </button>
+            </div>
+          </motion.div>
+        )}
       </div>
 
       {/* Public Resume Preview Modal */}
